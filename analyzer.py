@@ -22,8 +22,8 @@ class Analyzer:
     def register_symbol(self, exchange, symbol):
         key = self._get_key(exchange, symbol)
         if key not in self.trades:
-            self.trades[key] = deque(maxlen=50000)
-            self.price_history[key] = deque(maxlen=10000)
+            self.trades[key] = deque(maxlen=2000)
+            self.price_history[key] = deque(maxlen=500)
             self.last_prices[key] = None
             self.last_notification_time[key] = 0
             self.last_debug_print[key] = 0
@@ -153,5 +153,6 @@ class Analyzer:
         else:
             await self.bot.send_message(caption, symbol)
             print(f"✅ ОТПРАВЛЕНО (текст без графиков): {symbol}")
+
 
         self.last_notification_time[key] = ts_end
